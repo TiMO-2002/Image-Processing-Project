@@ -1,0 +1,41 @@
+{
+  "CLAHE": {
+    "clip_limit": 1.2,
+    "tile_grid_size": [
+      8,
+      8
+    ]
+  },
+  "Gamma": {
+    "gamma": 0.95,
+    "auto_low_light": false
+  },
+  "Unsharp": {
+    "sigma": 0.8,
+    "amount": 0.5
+  },
+  "Wiener_Freq": {
+    "psf_type": "motion",
+    "length": 3,
+    "angle": 0.0,
+    "sigma": 1.0,
+    "K": 0.03
+  },
+  "Wiener_Spatial": {
+    "win_size": 5
+  },
+  "Median": {
+    "ksize": 5
+  },
+  "Gaussian": {
+    "ksize": 3,
+    "sigma": 1.2
+  },
+  "Combined": {
+    "wiener_length": 3,
+    "wiener_K": 0.03,
+    "unsharp_sigma": 0.8,
+    "unsharp_amount": 0.5,
+    "clahe_clip": 1.2
+  }
+}

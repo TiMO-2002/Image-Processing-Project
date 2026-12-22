@@ -1,0 +1,12 @@
+Method,Plates_Evaluated,Mean_Char_Similarity_Pct,Readable_Detection_Rate_Pct,Improved_Over_Blurred_Count
+Blurred (Baseline),50,4.92,50.0,0
+Histogram Equalization,50,4.29,34.0,7
+CLAHE,50,2.05,28.0,4
+Gamma Correction,50,3.62,36.0,3
+Unsharp Masking,50,3.5,36.0,2
+Wiener Filter (Freq),50,3.26,20.0,5
+Wiener Filter (Spatial),50,3.43,46.0,2
+Median Filter,50,4.16,46.0,3
+Gaussian Filter,50,5.1,56.0,5
+Retinex (MSR),50,3.49,44.0,9
+Combined Restoration,50,1.19,18.0,2

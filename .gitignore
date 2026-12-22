@@ -1,0 +1,23 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# PyCharm machine-local state (keep shared .idea project & runConfigurations)
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.idea/shelf/
+
+# Notebook checkpoints & OS metadata
+.ipynb_checkpoints/
+Thumbs.db
+Desktop.ini
+.DS_Store

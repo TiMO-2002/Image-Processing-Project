@@ -1,0 +1,12 @@
+{
+  "num_test_pairs": 500,
+  "low_light_count": 224,
+  "normal_light_count": 276,
+  "blur_mean_intensity": 98.58600739047618,
+  "sharp_mean_intensity": 100.59674708571428,
+  "blur_mean_contrast_std": 39.825949476065276,
+  "sharp_mean_contrast_std": 42.46935400799144,
+  "blur_mean_laplacian_var": 7.5735132934646705,
+  "sharp_mean_laplacian_var": 17.510393168171973,
+  "sharpness_drop_pct": 56.74846806278011
+}

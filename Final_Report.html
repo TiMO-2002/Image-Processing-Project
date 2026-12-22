@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LPBlur Grayscale License Plate Enhancement — Final Report</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 980px; margin: 24px auto; padding: 0 20px; color: #1a202c; line-height: 1.55; }
+  h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; }
+  h2 { color: #2b6cb0; margin-top: 26px; border-bottom: 1px solid #cbd5e0; padding-bottom: 4px; }
+  h3 { color: #2d3748; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0 18px; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e0; padding: 6px 8px; text-align: center; }
+  th { background: #2b6cb0; color: #fff; }
+  tr:nth-child(even) { background: #f7fafc; }
+  img { max-width: 100%; border: 1px solid #cbd5e0; border-radius: 4px; margin: 10px 0; }
+  .box { background: #ebf8ff; border-left: 4px solid #2b6cb0; padding: 10px 14px; margin: 12px 0; }
+  @media print { body { max-width: 100%; margin: 0; } h2 { page-break-after: avoid; } img { page-break-inside: avoid; } }
+</style>
+</head>
+<body>
+<h1>Grayscale License Plate Image Enhancement for Improved Character Recognition</h1>
+<p><strong>Course:</strong> Digital Image Processing (Fall 2026–2027) — FCAI, Benha University<br>
+<strong>Dataset:</strong> LPBlur (<code>haoyGONG/LPDGAN</code>, IJCAI 2024) — 600 Real Paired Grayscale Plates (100 Tuning / 500 Test)</p>
+
+<h2>1. Dataset Preparation &amp; Degradation Analysis (Task 1)</h2>
+<div class="box">
+  <strong>Grayscale Luminance Formula:</strong> <code>Y = 0.299R + 0.587G + 0.114B</code> (applied identically to both blurred and sharp ground-truth images).<br>
+  <strong>500 Test Pairs Breakdown:</strong> 224 Low-Light plates (&lt;85) &amp; 276 Normal-Light plates | Sharpness Drop (Laplacian Variance): <strong>56.7%</strong>.
+</div>
+<img src="results/intensity_degradation_analysis.png" alt="Intensity Degradation Analysis">
+
+<h2>2. Quantitative Performance Comparison (500 Test Images — Task 4)</h2>
+<h3>Overall PSNR, SSIM, MSE, MAE, and Edge Similarity</h3>
+<table><thead><tr><th>Method</th><th>Mean_PSNR</th><th>Std_PSNR</th><th>Mean_SSIM</th><th>Std_SSIM</th><th>Mean_MSE</th><th>Mean_MAE</th><th>Mean_EdgeSim</th></tr></thead><tbody><tr><td>Blurred (Baseline)</td><td>22.601</td><td>5.29</td><td>0.6989</td><td>0.1233</td><td>575.28</td><td>16.7</td><td>0.7497</td></tr><tr><td>Histogram Equalization</td><td>11.834</td><td>3.17</td><td>0.468</td><td>0.1075</td><td>5547.9</td><td>56.62</td><td>0.6788</td></tr><tr><td>CLAHE</td><td>20.917</td><td>3.513</td><td>0.673</td><td>0.109</td><td>674.08</td><td>18.75</td><td>0.7537</td></tr><tr><td>Gamma Correction</td><td>22.438</td><td>4.92</td><td>0.7003</td><td>0.1211</td><td>572.71</td><td>16.77</td><td>0.7467</td></tr><tr><td>Unsharp Masking</td><td>22.594</td><td>5.285</td><td>0.6971</td><td>0.1236</td><td>575.83</td><td>16.71</td><td>0.7473</td></tr><tr><td>Wiener Filter (Freq)</td><td>22.393</td><td>5.186</td><td>0.6843</td><td>0.1239</td><td>594.48</td><td>17.14</td><td>0.7302</td></tr><tr><td>Wiener Filter (Spatial)</td><td>22.63</td><td>5.329</td><td>0.7035</td><td>0.1235</td><td>573.88</td><td>16.68</td><td>0.7458</td></tr><tr><td>Median Filter</td><td>22.622</td><td>5.323</td><td>0.702</td><td>0.1237</td><td>574.59</td><td>16.69</td><td>0.7379</td></tr><tr><td>Gaussian Filter</td><td>22.617</td><td>5.31</td><td>0.7017</td><td>0.1235</td><td>574.41</td><td>16.68</td><td>0.7522</td></tr><tr><td>Retinex (MSR)</td><td>9.309</td><td>3.55</td><td>0.4343</td><td>0.1231</td><td>10012.05</td><td>86.36</td><td>0.5775</td></tr><tr><td>Combined Restoration</td><td>20.872</td><td>3.421</td><td>0.6346</td><td>0.1018</td><td>676.98</td><td>18.91</td><td>0.7246</td></tr></tbody></table>
+<img src="results/metrics_comparison_chart.png" alt="Metrics Comparison Chart">
+
+<h3>Low-Illumination vs Normal-Illumination Stratified Results</h3>
+<table><thead><tr><th>Method</th><th>LowLight_PSNR</th><th>LowLight_SSIM</th><th>LowLight_MSE</th><th>NormalLight_PSNR</th><th>NormalLight_SSIM</th><th>NormalLight_MSE</th></tr></thead><tbody><tr><td>Blurred (Baseline)</td><td>26.779</td><td>0.7863</td><td>234.0</td><td>19.21</td><td>0.6279</td><td>852.27</td></tr><tr><td>Histogram Equalization</td><td>9.06</td><td>0.4165</td><td>8923.71</td><td>14.085</td><td>0.5099</td><td>2808.11</td></tr><tr><td>CLAHE</td><td>23.407</td><td>0.7437</td><td>386.97</td><td>18.896</td><td>0.6157</td><td>907.1</td></tr><tr><td>Gamma Correction</td><td>26.375</td><td>0.7869</td><td>239.05</td><td>19.243</td><td>0.63</td><td>843.51</td></tr><tr><td>Unsharp Masking</td><td>26.767</td><td>0.7846</td><td>234.44</td><td>19.207</td><td>0.6261</td><td>852.91</td></tr><tr><td>Wiener Filter (Freq)</td><td>26.523</td><td>0.7726</td><td>242.77</td><td>19.041</td><td>0.6126</td><td>879.93</td></tr><tr><td>Wiener Filter (Spatial)</td><td>26.843</td><td>0.7921</td><td>232.31</td><td>19.212</td><td>0.6315</td><td>851.1</td></tr><tr><td>Median Filter</td><td>26.827</td><td>0.7903</td><td>232.78</td><td>19.209</td><td>0.6304</td><td>851.99</td></tr><tr><td>Gaussian Filter</td><td>26.811</td><td>0.7896</td><td>233.09</td><td>19.213</td><td>0.6303</td><td>851.42</td></tr><tr><td>Retinex (MSR)</td><td>6.505</td><td>0.3422</td><td>15477.43</td><td>11.586</td><td>0.5091</td><td>5576.38</td></tr><tr><td>Combined Restoration</td><td>23.381</td><td>0.699</td><td>380.44</td><td>18.836</td><td>0.5824</td><td>917.65</td></tr></tbody></table>
+
+<h3>OCR Character Readability Evaluation (Tesseract-OCR)</h3>
+<table><thead><tr><th>Method</th><th>Plates_Evaluated</th><th>Mean_Char_Similarity_Pct</th><th>Readable_Detection_Rate_Pct</th><th>Improved_Over_Blurred_Count</th></tr></thead><tbody><tr><td>Blurred (Baseline)</td><td>50</td><td>4.92</td><td>50.0</td><td>0</td></tr><tr><td>Histogram Equalization</td><td>50</td><td>4.29</td><td>34.0</td><td>7</td></tr><tr><td>CLAHE</td><td>50</td><td>2.05</td><td>28.0</td><td>4</td></tr><tr><td>Gamma Correction</td><td>50</td><td>3.62</td><td>36.0</td><td>3</td></tr><tr><td>Unsharp Masking</td><td>50</td><td>3.5</td><td>36.0</td><td>2</td></tr><tr><td>Wiener Filter (Freq)</td><td>50</td><td>3.26</td><td>20.0</td><td>5</td></tr><tr><td>Wiener Filter (Spatial)</td><td>50</td><td>3.43</td><td>46.0</td><td>2</td></tr><tr><td>Median Filter</td><td>50</td><td>4.16</td><td>46.0</td><td>3</td></tr><tr><td>Gaussian Filter</td><td>50</td><td>5.1</td><td>56.0</td><td>5</td></tr><tr><td>Retinex (MSR)</td><td>50</td><td>3.49</td><td>44.0</td><td>9</td></tr><tr><td>Combined Restoration</td><td>50</td><td>1.19</td><td>18.0</td><td>2</td></tr></tbody></table>
+<img src="results/ocr_comparison_chart.png" alt="OCR Chart">
+
+<h2>3. Comparative Analysis &amp; Discussion (Task 3)</h2>
+<ul>
+  <li><strong>Best Pixel Fidelity (PSNR / MSE):</strong> Wiener Filter (Spatial) (PSNR = 22.63 dB, MSE = 573.88).</li>
+  <li><strong>Best Structural Preservation (SSIM):</strong> Wiener Filter (Spatial) (SSIM = 0.7035).</li>
+  <li><strong>Best Edge Detail Preservation:</strong> CLAHE (EdgeSim = 0.7537).</li>
+  <li><strong>Best Low-Illumination Fidelity:</strong> Wiener Filter (Spatial) (Low-Light PSNR = 26.843 dB).</li>
+</ul>
+
+<h2>4. Visual Comparison Samples (12 Full Examples in results/visual_comparisons/)</h2>
+<img src="results/visual_comparisons/example_01.png" alt="Example 01">
+<img src="results/visual_comparisons/example_04.png" alt="Example 04">
+<img src="results/visual_comparisons/example_07.png" alt="Example 07">
+<img src="results/visual_comparisons/example_10.png" alt="Example 10">
+</body>
+</html>
