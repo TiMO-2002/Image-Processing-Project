@@ -154,19 +154,19 @@ def test_lpblur_and_deliverables() -> None:
         "results/ocr_readability_comparison.csv",
         "results/intensity_degradation_analysis.png",
         "results/metrics_comparison_chart.png",
-        "Final_Report.md",
+        "Documents/Final_Report.md",
         "Final_Report.html",
-        "Final_Report.pdf",
-        "LPBlur_Project_Presentation.pptx",
+        "Documents/Final_Report.pdf",
+        "Documents/LPBlur_Project_Presentation.pptx",
         "LPBlur_Complete_Project.ipynb",
-        "Project_and_GUI_Complete_Guide.pdf",
+        "Documents/Post/Project_and_GUI_Complete_Guide.pdf",
     ]
     for rel in required_files:
         p = PROJECT_DIR / rel
         assert p.is_file() and p.stat().st_size > 100, f"Missing or empty deliverable: {rel}"
 
     # Verify PDF magic headers
-    for pdf_name in ("Final_Report.pdf", "Project_and_GUI_Complete_Guide.pdf"):
+    for pdf_name in ("Documents/Final_Report.pdf", "Documents/Post/Project_and_GUI_Complete_Guide.pdf"):
         p = PROJECT_DIR / pdf_name
         with open(p, "rb") as f:
             hdr = f.read(5)
